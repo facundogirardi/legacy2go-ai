@@ -1,0 +1,16 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. INTERES.
+      * Calcula el interés simple de un plazo fijo
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-CAPITAL     PIC 9(9)V99 VALUE 150000.00.
+       01 WS-TASA        PIC 9(3)V9(4) VALUE 0.3500.
+       01 WS-DIAS        PIC 9(3) VALUE 30.
+       01 WS-INTERES     PIC 9(9)V99.
+       01 WS-INTERES-ED  PIC ZZZ,ZZZ,ZZ9.99.
+       PROCEDURE DIVISION.
+           COMPUTE WS-INTERES ROUNDED =
+               WS-CAPITAL * WS-TASA * WS-DIAS / 365
+           MOVE WS-INTERES TO WS-INTERES-ED
+           DISPLAY 'INTERES: ' WS-INTERES-ED
+           STOP RUN.
